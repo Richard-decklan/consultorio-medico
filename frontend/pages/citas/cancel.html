@@ -1,0 +1,102 @@
+<section class="cancel-container">
+
+    <div class="card-busqueda">
+
+        <h2>Cancelar Citas Activas</h2>
+        <p>Busca por documento o por fecha para localizar citas activas.</p>
+
+        <div class="search-grid">
+
+            <div class="campo">
+                <label for="id">Búsqueda por Documento</label>
+                <input type="search" id="id" placeholder="Ingresa documento">
+            </div>
+
+            <div class="campo boton">
+                <button type="submit">Buscar</button>
+            </div>
+
+            <div class="campo">
+                <label for="fecha">Búsqueda por Fecha</label>
+                <input type="date" id="fecha">
+            </div>
+
+            <div class="campo boton">
+                <button type="submit">Buscar</button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="tabla-card">
+
+        <div class="tabla-header">
+            <h3>Información de Citas Activas</h3>
+            <span>12 resultados</span>
+        </div>
+
+        <div class="tabla-responsive">
+
+            <table id="citas-table">
+
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Paciente</th>
+                        <th>Documento</th>
+                        <th>Motivo</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>12/05/2025</td>
+                        <td>10:00 AM</td>
+                        <td>Juan Pérez</td>
+                        <td>123456789</td>
+                        <td>Campimetría Visual</td>
+                        <td><button class="btn-cancelar">Cancelar</button></td>
+                    </tr>
+
+                    <tr>
+                        <td>12/05/2025</td>
+                        <td>11:30 AM</td>
+                        <td>María López</td>
+                        <td>987654321</td>
+                        <td>Control General</td>
+                        <td><button class="btn-cancelar">Cancelar</button></td>
+                    </tr>
+
+                    <tr>
+                        <td>12/05/2025</td>
+                        <td>02:00 PM</td>
+                        <td>Carlos Díaz</td>
+                        <td>654987321</td>
+                        <td>Consulta Inicial</td>
+                        <td><button class="btn-cancelar">Cancelar</button></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+    <div class="cancel-notif">
+        <p>Confirmación de cancelación</p>
+        <p>¿Está seguro de que desea cancelar esta cita?</p>
+        <button class="btn-confirmar">Sí, cancelar</button>
+        <button class="btn-cancelar">No, mantener</button>
+    </div>
+    <div class="final-message">
+        <div class="icono">✓</div>
+        <p style="margin: 5px;">Esta cita ha sido cancelada exitosamente.</p>
+
+    </div>
+</section>

@@ -1,0 +1,206 @@
+.historial-container {
+    display: grid;
+    grid-template-columns: 2fr;
+    grid-template-rows: auto;
+    margin: 5px;
+    margin-left: 90px;
+    padding-top: 5px;
+    gap: 20px;
+    width: 80%;
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.historial-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 25px;
+}
+
+.head-historial {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    margin-bottom: 25px;
+}
+
+.head-historial h2 {
+    margin: 0;
+    color: #111827;
+}
+
+.head-historial p {
+    margin-top: 8px;
+    color: #6b7280;
+}
+
+.search-paciente {
+    display: grid;
+    grid-template-columns: 2fr 1fr 2fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+}
+
+.campo label {
+    font-size: 14px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.campo input {
+    padding: 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+}
+
+
+
+.search-paciente input:focus {
+    outline: none;
+    border-color: #2c3e50;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+.boton {
+    justify-content: flex-end;
+}
+
+.boton button {
+    height: 46px;
+    border: none;
+    background: #2c3e50;
+    color: rgb(255, 255, 255);
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.boton button:hover {
+    background: #a9c8f8;
+    color: #000000;
+}
+
+
+
+
+.encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background-color: #2c3e50;
+    color: white;
+    border-radius: 10px 10px 0 0;
+}
+
+.dato {
+    padding: 10px;
+    text-align: center;
+    border-right: 1px solid #cbd5e1;
+}
+
+.dato:last-child {
+    border-right: none;
+}
+
+.dato span {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: #a9c8f8;
+    margin-bottom: 6px;
+}
+
+.dato strong {
+    font-size: 14px;
+    font-weight: normal;
+    color: #ffffff;
+}
+
+.cita {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    background: #e5e7eb;
+    border-bottom: 1px solid #bfc9d5;
+    padding: 10px 14px;
+}
+
+.info-cita {
+    flex: 1;
+}
+
+.info-cita p {
+    margin: 3px 0;
+    font-size: 14px;
+    color: #111827;
+}
+
+.estado {
+    width: 130px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.badge {
+    padding: 5px 14px;
+    border-radius: 4px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.atendido {
+    background: #58b45d;
+}
+
+.cancelada {
+    background: #ef2f2f;
+}
+
+.estado button {
+    border: 1px solid #ef4444;
+    background: white;
+    color: #ef4444;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    padding: 5px 8px;
+}
+
+.estado button:hover {
+    background: #fee2e2;
+}
+
+@media(max-width:768px) {
+
+    .encabezado {
+        grid-template-columns: 1fr;
+    }
+
+    .dato {
+        border-right: none;
+        border-bottom: 1px solid #cbd5e1;
+    }
+
+    .cita {
+        flex-direction: column;
+    }
+
+    .estado {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        margin-top: 10px;
+    }
+}

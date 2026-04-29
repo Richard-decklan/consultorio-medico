@@ -1,0 +1,55 @@
+<section class="user-container">
+    <div class="header-user">
+        <h2>Perfil</h2>
+        <p>Información de Usuario</p>
+    </div>
+    <div class="photo-user"> <img src="Hande Erçel.jpg" width="90px" style="border-radius: 5px;"></div>
+
+    <form class="info-form" action="/user" method="post">
+
+        <div class="campo-user">
+            <label for="name">Rol:</label>
+            <input type="text" id="rol" placeholder="RECEPCIONISTA" required readonly>
+        </div>
+        <div class="campo-user">
+            <label for="name">Nombre:</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="campo-user">
+            <label for="lastName">Apellido:</label>
+            <input type="text" id="lastName" name="lastName" required>
+        </div>
+        <div class="campo-user">
+            <label for="documentType">Tipo Documento:</label>
+            <select id="documentType" name="documentType" required>
+                <option value="CC">Cédula de Ciudadanía</option>
+                <option value="TI">Tarjeta de Identidad</option>
+                <option value="PS">Pasaporte</option>
+                <option value="CE">Cédula de Extranjería</option>
+                <option value="RC">Registro Civil</option>
+                <option value="DNI">DNI</option>
+            </select>
+        </div>
+        <div class="campo-user">
+            <label for="document">Número de Documento:</label>
+            <input type="text" id="document" name="document">
+
+        </div>
+        <div class="campo-user">
+            <label for="cellphone">Número de Celular:</label>
+            <input type="text" id="cellphone" name="cellphone" required>
+        </div>
+        <div class="campo-user">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <button type="button">Editar</button>
+
+        <button type="submit">Guardar Cambios</button>
+
+    </form>
+    <div class="message-save-user">
+        <div class="icono">✓</div>
+        <p style="margin: 5px;">LOS DATOS HAN SIDO MODIFICADOS CON ÉXITO.</p>
+    </div>
+</section>

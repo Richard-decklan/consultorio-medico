@@ -6,6 +6,7 @@ body {
     grid-template-rows: auto;
     min-height: 100vh;
     margin: 0;
+    background: #f4f8f9;
 }
 
 /* Sidebar */

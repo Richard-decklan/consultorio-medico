@@ -12,64 +12,8 @@
 </head>
 
 <body>
-    <!-- Sidebar -->
     <div id="sidebar-container"></div>
-    <!-- Dashboard -->
-    <div id="dashboard-container">
-        <main id="dashboard" class="dashboard">
-            <!-- Estadísticas -->
-            <section class="estadisticas">
-                <ul class="estados">
-                    <li><img src="assets/newP.png" width="40" alt="Nuevos Pacientes"> Nuevos Pacientes</li>
-                    <li><img src="assets/cir.png" width="40" alt="Cirugías"> Cirugías</li>
-                    <li><img src="assets/exa.png" width="40" alt="Exámenes"> Exámenes</li>
-                </ul>
-            </section>
-
-            <!-- Contenido principal: calendario + agenda -->
-            <section class="contenido-principal">
-                <!-- Calendario -->
-                <div class="calendario">
-                    <div class="mes">
-                        <span class="mes-actual">Marzo 2026</span>
-                    </div>
-                    <div class="dias-semana">
-                        <span>Dom</span><span>Lun</span><span>Mar</span><span>Mie</span>
-                        <span>Jue</span><span>Vie</span><span>Sab</span>
-                    </div>
-                    <div class="dias">
-                        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
-                        <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
-                        <span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
-                        <span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
-                        <span>29</span><span>30</span><span>31</span>
-                    </div>
-                </div>
-
-                <!-- Agenda -->
-                <div class="agenda">
-                    <div class="tabla-container">
-                        <table id="tabla-citas">
-                            <thead>
-                                <tr>
-                                    <th colspan="2">
-                                        <h2 id="fecha-seleccionada">Agenda del Día</h2>
-                                    </th>
-                                </tr>
-                                <tr>
-                                    <th>Hora</th>
-                                    <th>Paciente</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <!-- Filas dinámicas con JS -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-        </main>
-    </div>
+    <div id="main-content"></div>
 
     <!-- Script para cargar el sidebar -->
     <script>
@@ -81,9 +25,100 @@
                 const script = document.createElement('script');
                 script.src = 'components/sidebar/sidebar.js';
                 document.body.appendChild(script);
+
+                // Add navigation listeners after sidebar is loaded
+                setTimeout(() => {
+                    const navLinks = document.querySelectorAll('nav a');
+                    navLinks.forEach(link => {
+                        link.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            const hash = link.getAttribute('href');
+                            if (hash !== '#') {
+                                window.location.hash = hash;
+                            }
+                        });
+                    });
+                }, 100); // Small delay to ensure sidebar.js is loaded
             });
     </script>
-    <script src="js/dashboard.js"></script>
+    <script>
+        // Routes mapping hashes to HTML files
+        const routes = {
+            '#inicio': 'pages/dashboard.html',
+            '#agendar': 'pages/citas/agenda.html',
+            '#cancelar': 'pages/citas/cancel.html',
+            '#historial': 'pages/citas/historial.html',
+            '#registrar': 'pages/pacientes/register-patient.html',
+            '#editar': 'pages/pacientes/edit-patient.html',
+            '#perfil': 'pages/perfil/user.html',
+            '#configuracion': 'pages/configuracion/settings.html',
+            '#salir': 'pages/login/login.html'
+        };
+
+        // CSS routes
+        const cssRoutes = {
+            '#inicio': 'css/dashboard.css',
+            '#agendar': 'css/citas/agenda.css',
+            '#cancelar': 'css/citas/cancel.css',
+            '#historial': 'css/citas/historial.css',
+            '#registrar': 'css/pacientes/register-patient.css',
+            '#editar': 'css/pacientes/edit-patient.css',
+            '#perfil': 'css/perfil/user.css',
+            '#configuracion': 'css/configuracion/settings.css',
+            '#salir': 'css/login/style_login.css'
+        };
+
+        // JS routes
+        const jsRoutes = {
+            '#inicio': 'js/dashboard.js',
+            '#agendar': 'js/citas/agenda.js'
+            // Add others if they exist
+        };
+
+        // Function to load page content
+        function loadPage(hash) {
+            const file = routes[hash];
+            if (file) {
+                fetch(file)
+                    .then(res => res.text())
+                    .then(html => {
+                        document.getElementById('main-content').innerHTML = html;
+                        // Load corresponding CSS if exists
+                        const cssFile = cssRoutes[hash];
+                        if (cssFile) {
+                            const link = document.createElement('link');
+                            link.rel = 'stylesheet';
+                            link.href = cssFile;
+                            document.head.appendChild(link);
+                        }
+                        // Load corresponding JS if exists
+                        const jsFile = jsRoutes[hash];
+                        if (jsFile) {
+                            const script = document.createElement('script');
+                            script.src = jsFile;
+                            document.body.appendChild(script);
+                        }
+                    })
+                    .catch(err => {
+                        document.getElementById('main-content').innerHTML = '<p>Error loading page.</p>';
+                        console.error(err);
+                    });
+            } else {
+                document.getElementById('main-content').innerHTML = '<p>Page not found.</p>';
+            }
+        }
+
+        // Load initial page
+        window.addEventListener('load', () => {
+            const hash = window.location.hash || '#inicio';
+            loadPage(hash);
+        });
+
+        // Handle hash changes
+        window.addEventListener('hashchange', () => {
+            loadPage(window.location.hash);
+        });
+    </script>
 </body>
 
 </html>

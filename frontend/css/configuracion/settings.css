@@ -1,0 +1,145 @@
+.settings-panel {
+    display: grid;
+    grid-template-columns: 2fr;
+    grid-template-rows: auto;
+    margin: 5px;
+    margin-left: 90px;
+    padding-top: 5px;
+    gap: 20px;
+    width: 80%;
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.settings-panel {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 25px;
+}
+
+.top-settings {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    margin-bottom: 25px;
+}
+
+.top-settings h1 {
+    margin: 0;
+    color: #111827;
+}
+
+.top-settings p {
+    margin-top: 6px;
+    color: #6b7280;
+}
+
+.acciones-top {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-principal,
+.btn-secundario {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-principal {
+    background: #a9c8f8;
+    color: rgb(0, 0, 0);
+}
+
+.btn-principal:hover {
+    background: #2c3e50;
+    color: white;
+}
+
+.btn-secundario {
+    background: #e5e7eb;
+}
+
+.btn-secundario:hover {
+    background: #2c3e50;
+    color: white;
+}
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    align-items: start;
+    gap: 20px;
+}
+
+.card-setting {
+    background: white;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+
+}
+
+.card-setting h3 {
+    margin-top: 0;
+    margin-bottom: 28px;
+    color: #2c3e50;
+}
+
+.fila-setting {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 14px;
+}
+
+.fila-setting label {
+    font-size: 14px;
+    color: #697387;
+    font-weight: 600;
+}
+
+.fila-setting select,
+.fila-setting input[type="text"],
+.fila-setting input[type="number"] {
+    width: 170px;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+}
+
+.fila-setting input[type="checkbox"] {
+    transform: scale(1.15);
+}
+
+.fila-setting input[type="color"] {
+    width: 55px;
+    height: 35px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+@media(max-width:768px) {
+
+    .top-settings {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .fila-setting {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .fila-setting select,
+    .fila-setting input[type="text"],
+    .fila-setting input[type="number"] {
+        width: 100%;
+    }
+
+}

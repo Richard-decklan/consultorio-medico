@@ -1,0 +1,161 @@
+.register-container {
+    display: grid;
+    grid-template-columns: 2fr;
+    grid-template-rows: auto;
+    margin: 5px;
+    padding-top: 5px;
+    gap: 20px;
+    width: 90%;
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.register-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.register-container h2 {
+    margin: 0;
+    color: #111827;
+}
+
+.register-container p {
+    margin-top: 8px;
+    color: #6b7280;
+}
+
+.patient-encabezado {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    margin-bottom: 25px;
+
+}
+
+.form {
+    max-width: 900px;
+    width: 980px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #f2f2f2;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+}
+
+.campo label {
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.campo input,
+.campo select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    color: #6b7280;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #2c3e50;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+
+.register-check {
+    padding: 14px 35px;
+    background: #a9c8f8;
+    color: rgb(0, 0, 0);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.register-check {
+    grid-column: span 3;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.register-check:hover {
+    background-color: #2c3e50;
+    color: #ffffff;
+}
+
+.message-save {
+    display: flex;
+    width: 300px;
+    height: 12px;
+    position: absolute;
+    top: 45%;
+    left: 87%;
+    transform: translate(-50%, -50%);
+    background-color: #fcfcfc;
+    border: 3px solid #9bffaf;
+    border-radius: 8px;
+    padding: 10px 10px 25px 0;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1);
+    text-align: start;
+    font-size: 13px;
+
+}
+
+.message-save .icono {
+    width: 20px;
+    height: 18px;
+    border-radius: 25%;
+    background: #1da950;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 8px;
+    margin-top: 3px;
+
+}
+
+@media(max-width:768px) {
+
+    .register-container {
+        grid-template-columns: 1fr;
+        padding: 25px;
+    }
+
+    .form {
+        width: 80%;
+        max-width: none;
+        padding: 20px;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .register-check {
+        grid-column: span 1;
+    }
+
+    .message-save {
+        width: 200px;
+        height: 15px;
+        font-size: 10px;
+        top: 230%;
+        left: 80%;
+    }
+}

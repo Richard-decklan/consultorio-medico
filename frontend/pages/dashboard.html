@@ -1,53 +1,115 @@
-<main id="dashboard" class="dashboard">
-    <!-- Estadísticas -->
-    <section class="estadisticas">
-        <ul class="estados">
-            <li><img src="assets/newP.png" width="40" alt="Nuevos Pacientes"> Nuevos Pacientes</li>
-            <li><img src="assets/cir.png" width="40" alt="Cirugías"> Cirugías</li>
-            <li><img src="assets/exa.png" width="40" alt="Exámenes"> Exámenes</li>
-        </ul>
+<main class="dashboard">
+
+    <!-- TOP -->
+    <header class="dashboard-top">
+        <div>
+            <h1>Panel Principal</h1>
+            <p>Resumen general del sistema médico</p>
+        </div>
+
+    </header>
+
+
+    <!-- KPIs -->
+
+    <section class="kpis">
+        <div class="card-kpi">
+
+            <h3>Citas Hoy</h3>
+            <span>18</span>
+        </div>
+        <div class="card-kpi">
+            <img src="assets/newP.png" width="40">
+            <h3>Pacientes Nuevos</h3>
+            <span>24</span>
+        </div>
+
+
+
+        <div class="card-kpi">
+            <img src="assets/cir.png" width="40">
+            <h3>Cirugías</h3>
+            <span>33</span>
+        </div>
+
+        <div class="card-kpi">
+            <img src="assets/exa.png" width="40">
+            <h3>Exámenes</h3>
+            <span>11</span>
+        </div>
+
     </section>
 
-    <!-- Contenido principal: calendario + agenda -->
-    <section class="contenido-principal">
-        <!-- Calendario -->
-        <div class="calendario">
-            <div class="mes">
-                <span class="mes-actual">Marzo 2026</span>
+
+    <!-- CONTENIDO -->
+    <section class="contenido-grid">
+
+        <!-- CALENDARIO -->
+        <div class="card-panel">
+            <div class="panel-header">
+                <h2>Calendario</h2>
+                <span>Abril 2026</span>
             </div>
-            <div class="dias-semana">
-                <span>Dom</span><span>Lun</span><span>Mar</span><span>Mie</span>
-                <span>Jue</span><span>Vie</span><span>Sab</span>
-            </div>
-            <div class="dias">
-                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+
+            <div class="calendario-grid">
+                <span></span><span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
                 <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
                 <span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
-                <span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
-                <span>29</span><span>30</span><span>31</span>
+                <span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span
+                    class="activo">28</span>
+                <span>29</span><span>30</span>
             </div>
         </div>
 
-        <!-- Agenda -->
-        <div class="agenda">
-            <div class="tabla-container">
-                <table id="tabla-citas">
-                    <thead>
-                        <tr>
-                            <th colspan="2">
-                                <h2 id="fecha-seleccionada">Agenda del Día</h2>
-                            </th>
-                        </tr>
-                        <tr>
-                            <th>Hora</th>
-                            <th>Paciente</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <!-- Filas dinámicas con JS -->
-                    </tbody>
-                </table>
+
+        <!-- AGENDA -->
+        <div class="card-panel">
+
+            <div class="panel-header">
+                <h2>Agenda del Día</h2>
+                <span>6 citas</span>
             </div>
+
+            <table class="tabla-dashboard">
+                <tr>
+                    <td>08:00 AM</td>
+                    <td>Juan Pérez</td>
+                    <td><span class="estado ok">Confirmada</span></td>
+                </tr>
+
+                <tr>
+                    <td>09:00 AM</td>
+                    <td>María López</td>
+                    <td><span class="estado wait">Pendiente</span></td>
+                </tr>
+
+                <tr>
+                    <td>10:30 AM</td>
+                    <td>Carlos Díaz</td>
+                    <td><span class="estado cancel">Cancelada</span></td>
+                </tr>
+
+                <tr>
+                    <td>11:30 AM</td>
+                    <td>Sara Vásquez</td>
+                    <td><span class="estado ok">Confirmada</span></td>
+                </tr>
+                <tr>
+
+                <tr>
+                    <td>02:30 PM</td>
+                    <td>Samantha Lizcano</td>
+                    <td><span class="estado ok">Confirmada</span></td>
+                </tr>
+                <tr>
+                    <td>04:00 PM</td>
+                    <td>Fernando Molina</td>
+                    <td><span class="estado ok">Confirmada</span></td>
+                </tr>
+            </table>
+
         </div>
+
     </section>
+
 </main>

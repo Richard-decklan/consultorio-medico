@@ -1,52 +1,138 @@
-<main id="agendar" class="agendar">
-  <section class="layout">
-    <div class="main-content">
-      <div class="steps">
-        <div class="step active">Disponibilidad</div>
-        <div class="step">Agendar</div>
-        <div class="step">Confirmar</div>
-      </div>
+<main id="agendar" class="agenda-page">
+
+  <!-- HEADER -->
+  <section class="agenda-top">
+
+    <div>
+      <h1>Agendar Cita</h1>
+      <p>Selecciona una fecha disponible y reserva tu cita médica.</p>
     </div>
 
-    <div class="ag-container">
-      <div class="ag-calendario">
-        <div class="ag-mes">
-          <span class="mes-actual">Marzo 2026</span>
-        </div>
-        <div class="ag-dias-semana">
-          <span>Dom</span><span>Lun</span><span>Mar</span><span>Mie</span>
-          <span>Jue</span><span>Vie</span><span>Sab</span>
-        </div>
-        <div class="ag-dias">
-          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
-          <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
-          <span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
-          <span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
-          <span>29</span><span>30</span><span>31</span>
-        </div>
-      </div>
+    <div class="steps">
+
+      <div class="step active">1. Disponibilidad</div>
+      <div class="step">2. Datos</div>
+      <div class="step">3. Confirmar</div>
+
     </div>
+
   </section>
-  <div class="select">
-    <div class="tabla-container">
-      <table id="tabla-citas">
+
+
+  <!-- CONTENIDO -->
+  <section class="agenda-grid">
+
+    <!-- CALENDARIO -->
+    <div class="card-panel">
+
+      <div class="panel-header">
+        <h2>Calendario</h2>
+        <span>Marzo 2026</span>
+      </div>
+
+      <div class="dias-semana">
+        <span>Dom</span>
+        <span>Lun</span>
+        <span>Mar</span>
+        <span>Mié</span>
+        <span>Jue</span>
+        <span>Vie</span>
+        <span>Sáb</span>
+      </div>
+
+      <div class="calendario-grid">
+
+        <span>1</span>
+        <span>2</span>
+        <span>3</span>
+        <span>4</span>
+        <span>5</span>
+        <span>6</span>
+        <span>7</span>
+
+        <span>8</span>
+        <span>9</span>
+        <span class="activo">10</span>
+        <span>11</span>
+        <span>12</span>
+        <span>13</span>
+        <span>14</span>
+
+        <span>15</span>
+        <span>16</span>
+        <span>17</span>
+        <span>18</span>
+        <span>19</span>
+        <span>20</span>
+        <span>21</span>
+
+        <span>22</span>
+        <span>23</span>
+        <span>24</span>
+        <span>25</span>
+        <span>26</span>
+        <span>27</span>
+        <span>28</span>
+
+        <span>29</span>
+        <span>30</span>
+        <span>31</span>
+
+      </div>
+
+    </div>
+
+
+    <!-- HORARIOS -->
+    <div class="card-panel">
+
+      <div class="panel-header">
+        <h2 id="fecha-seleccionada">Horarios Disponibles</h2>
+        <span>10 Marzo 2026</span>
+      </div>
+
+      <table class="tabla-horarios">
+
         <thead>
           <tr>
-            <th colspan="3">
-              <h2 id="fecha-seleccionada">Selecciona una fecha</h2>
-            </th>
-          </tr>
-
-          <tr>
             <th>Hora</th>
-            <th>Disponibilidad</th>
+            <th>Estado</th>
             <th>Acción</th>
           </tr>
         </thead>
+
         <tbody>
-          <!-- Acá las filas se llenarán dinámicamente con JavaScript -->
+
+          <tr>
+            <td>08:00 AM</td>
+            <td><span class="estado libre">Disponible</span></td>
+            <td><button class="btn-agendar">Seleccionar</button></td>
+          </tr>
+
+          <tr>
+            <td>09:00 AM</td>
+            <td><span class="estado libre">Disponible</span></td>
+            <td><button class="btn-agendar">Seleccionar</button></td>
+          </tr>
+
+          <tr>
+            <td>10:00 AM</td>
+            <td><span class="estado ocupado">Ocupado</span></td>
+            <td><button class="btn-disabled">No disponible</button></td>
+          </tr>
+
+          <tr>
+            <td>11:30 AM</td>
+            <td><span class="estado libre">Disponible</span></td>
+            <td><button class="btn-agendar">Seleccionar</button></td>
+          </tr>
+
         </tbody>
+
       </table>
+
     </div>
-  </div>
+
+  </section>
+
 </main>

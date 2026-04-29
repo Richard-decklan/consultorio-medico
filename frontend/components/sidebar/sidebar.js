@@ -42,8 +42,21 @@ menuTitles.forEach(title => {
 submenuItems.forEach(item => {
     item.addEventListener("click", (e) => {
         e.stopPropagation();
-        // You can add navigation logic here if needed
-        // For now, just prevent the collapse
+        // Navigation logic added here
+        const hash = item.getAttribute('href');
+        window.location.hash = hash;
+    });
+});
+
+// Add listeners to main nav links
+document.addEventListener('DOMContentLoaded', () => {
+    const navLinks = document.querySelectorAll('nav a:not(.menu-title)');
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const hash = link.getAttribute('href');
+            window.location.hash = hash;
+        });
     });
 });
 
